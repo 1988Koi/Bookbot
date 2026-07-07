@@ -1,4 +1,5 @@
 from stats import  count_words, counter, chars_dict_to_sorted_list
+import sys
 
 def print_report(book_path, wordtotal, counting, sorting):
 	print("============ BOOKBOT ============")
@@ -12,9 +13,12 @@ def print_report(book_path, wordtotal, counting, sorting):
 	print("============= END ===============")
 
 def main():
-	book_path = "/home/neveroddorevne/BOOKBOT/books/frankenstein.txt"
+	if len(sys.argv) < 2:
+		print("Usage: python3 main.py <path_to_book>")
+		sys.exit(1)
+	book_path = sys.argv[1]
 
-	with open ("/home/neveroddorevne/BOOKBOT/books/frankenstein.txt") as f:
+	with open(book_path) as f:
 		file_contents = f.read()
 
 	wordtotal = count_words(file_contents)
